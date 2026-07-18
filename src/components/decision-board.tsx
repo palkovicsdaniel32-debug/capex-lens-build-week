@@ -6,10 +6,11 @@ import type {
   FinancialMetrics,
   SupplierOffer,
 } from "@/domain/types";
+import type { DecisionNarrative } from "@/domain/real-offers";
 import { formatCurrency, formatPercent } from "@/lib/format";
 
 import { Icon } from "./icons";
-import { ClassificationBadge, EmptyState, ProgressBar, SectionHeading } from "./ui";
+import { Alert, ClassificationBadge, EmptyState, ProgressBar, SectionHeading } from "./ui";
 
 const weightLabels: Record<keyof EvaluationWeights, string> = {
   financial: "Financial value",
@@ -28,6 +29,9 @@ export function DecisionBoardPanel({
   onWeightsChange,
   onContinue,
   onBack,
+  narrative = null,
+  explanationError = null,
+  source = "demo",
 }: {
   offers: SupplierOffer[];
   metrics: FinancialMetrics[];
@@ -38,6 +42,9 @@ export function DecisionBoardPanel({
   onWeightsChange: (weights: EvaluationWeights) => void;
   onContinue: () => void;
   onBack: () => void;
+  narrative?: DecisionNarrative | null;
+  explanationError?: string | null;
+  source?: "demo" | "real";
 }) {
   if (!decision || offers.length < 2) {
     return (
@@ -58,6 +65,11 @@ export function DecisionBoardPanel({
   const missing = recommended.missingInformation
     .map((item) => item.value)
     .filter(Boolean) as string[];
+  const displayedReasons = narrative?.reasons.length ? narrative.reasons : decision.reasons;
+  const displayedRisks = narrative?.risks.length ? narrative.risks : risks;
+  const displayedConditions = narrative?.conditions.length
+    ? narrative.conditions
+    : decision.conditions;
 
   const changeWeight = (key: keyof EvaluationWeights, nextValue: number) => {
     const keys = (Object.keys(weights) as Array<keyof EvaluationWeights>).filter(
@@ -87,12 +99,31 @@ export function DecisionBoardPanel({
         title="Decision board"
       />
 
+      {explanationError ? (
+        <div className="mb-6">
+          <Alert tone="info" title="AI explanation not shown">
+            {explanationError}
+          </Alert>
+        </div>
+      ) : null}
+
       <section className="decision-hero">
         <div className="relative z-10">
           <div className="flex flex-wrap items-center gap-2">
-            <ClassificationBadge kind="recommendation" label="AI recommendation · simulated" />
+            <ClassificationBadge
+              kind="recommendation"
+              label={
+                source === "real" && narrative
+                  ? "AI qualitative explanation"
+                  : source === "real"
+                    ? "Deterministic recommendation"
+                    : "AI recommendation · simulated"
+              }
+            />
             <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white/70 uppercase">
-              Deterministic Phase 1 logic
+              {source === "real"
+                ? "Deterministic TypeScript ranking"
+                : "Deterministic Phase 1 logic"}
             </span>
           </div>
           <div className="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -102,8 +133,8 @@ export function DecisionBoardPanel({
                 {recommended.vendor}
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-teal-50/70">
-                {decision.reasons[0]} Approval is recommended only after the listed commercial
-                conditions are resolved.
+                {narrative?.summary || decision.reasons[0]} Approval is recommended only after the
+                listed commercial conditions are resolved.
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -183,14 +214,14 @@ export function DecisionBoardPanel({
           <div className="grid gap-6 lg:grid-cols-2">
             <DecisionList
               icon="check"
-              items={decision.reasons}
+              items={displayedReasons}
               subtitle="Why this option leads"
               title="Main reasons"
               tone="teal"
             />
             <DecisionList
               icon="risk"
-              items={risks}
+              items={displayedRisks}
               subtitle="Commercial and delivery exposure"
               title="Key risks"
               tone="amber"
@@ -204,12 +235,22 @@ export function DecisionBoardPanel({
             />
             <DecisionList
               icon="target"
-              items={decision.conditions}
+              items={displayedConditions}
               subtitle="Resolve before approval"
               title="Approval conditions"
               tone="teal"
             />
           </div>
+
+          {narrative?.clarificationQuestions.length ? (
+            <DecisionList
+              icon="info"
+              items={narrative.clarificationQuestions}
+              subtitle="Questions grounded in confirmed gaps"
+              title="Clarification questions"
+              tone="amber"
+            />
+          ) : null}
         </div>
 
         <aside className="space-y-6">

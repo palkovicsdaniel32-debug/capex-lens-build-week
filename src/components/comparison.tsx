@@ -28,12 +28,14 @@ export function ComparisonPanel({
   currency,
   onContinue,
   onBack,
+  source = "demo",
 }: {
   offers: SupplierOffer[];
   metrics: FinancialMetrics[];
   currency: string;
   onContinue: () => void;
   onBack: () => void;
+  source?: "demo" | "real";
 }) {
   const [activeEvidence, setActiveEvidence] = useState<{
     label: string;
@@ -166,8 +168,13 @@ export function ComparisonPanel({
         <ClassificationBadge compact kind="documented" />
         <ClassificationBadge compact kind="calculated" />
         <ClassificationBadge compact kind="assumption" />
+        {source === "real" ? <ClassificationBadge compact kind="correction" /> : null}
         <ClassificationBadge compact kind="missing" />
-        <ClassificationBadge compact kind="recommendation" label="AI recommendation · Phase 2" />
+        <ClassificationBadge
+          compact
+          kind="recommendation"
+          label={source === "real" ? "AI qualitative explanation" : "Recommendation · simulated"}
+        />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -407,7 +414,8 @@ function EvidenceDrawer({
                 {data.evidence.document}
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                {data.offer.vendor} · Page {data.evidence.page}
+                {data.offer.vendor} ·{" "}
+                {data.evidence.page ? `Page ${data.evidence.page}` : "Page unavailable"}
               </p>
             </div>
           </div>
@@ -418,8 +426,9 @@ function EvidenceDrawer({
             <ClassificationBadge kind="documented" />
           </div>
           <p className="mt-5 text-xs leading-5 text-slate-500">
-            Phase 1 uses a synthetic evidence map. Phase 2 will create these references from the
-            OpenAI extraction response.
+            {data.offer.id.startsWith("real-offer-")
+              ? "This reference was returned by structured extraction and retained only after human review. Verify the excerpt against the original synthetic or non-confidential PDF before approval."
+              : "Phase 1 uses a synthetic evidence map. The protected Phase 2 path creates references from structured extraction."}
           </p>
         </div>
       </aside>

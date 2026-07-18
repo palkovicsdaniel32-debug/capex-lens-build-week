@@ -7,6 +7,7 @@ import type {
   ScenarioInputs,
   SupplierOffer,
 } from "@/domain/types";
+import type { DecisionNarrative } from "@/domain/real-offers";
 import { demoProjectMeta } from "@/data/demo-project";
 import { formatCurrency, formatDate, formatPercent } from "@/lib/format";
 
@@ -20,6 +21,8 @@ export function ExecutiveMemoPanel({
   inputs,
   decision,
   onBack,
+  narrative = null,
+  source = "demo",
 }: {
   brief: InvestmentBrief;
   offers: SupplierOffer[];
@@ -27,6 +30,8 @@ export function ExecutiveMemoPanel({
   inputs: ScenarioInputs;
   decision: DecisionAnalysis | null;
   onBack: () => void;
+  narrative?: DecisionNarrative | null;
+  source?: "demo" | "real";
 }) {
   if (!decision) {
     return (
@@ -90,8 +95,11 @@ export function ExecutiveMemoPanel({
               </h2>
             </div>
             <div className="text-xs leading-5 text-teal-50/65 sm:text-right">
-              <p>{demoProjectMeta.reference}</p>
-              <p>Prepared {demoProjectMeta.lastUpdated}</p>
+              <p>{source === "real" ? "CAPEX-LENS-SESSION" : demoProjectMeta.reference}</p>
+              <p>
+                Prepared{" "}
+                {source === "real" ? new Date().toLocaleDateString() : demoProjectMeta.lastUpdated}
+              </p>
               <p>Decision due {formatDate(brief.decisionDeadline)}</p>
             </div>
           </div>
@@ -102,7 +110,13 @@ export function ExecutiveMemoPanel({
             <div>
               <ClassificationBadge
                 kind="recommendation"
-                label="Decision recommendation · Phase 1"
+                label={
+                  source === "real"
+                    ? narrative
+                      ? "Deterministic decision · AI-explained"
+                      : "Deterministic decision"
+                    : "Decision recommendation · Phase 1"
+                }
               />
               <h3 className="mt-5 text-sm font-semibold text-teal-800">Executive summary</h3>
               <p className="mt-2 text-xs font-medium tracking-wide text-slate-500 uppercase">
@@ -112,8 +126,8 @@ export function ExecutiveMemoPanel({
                 {recommended.vendor}
               </h4>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-600">
-                Proceed to conditional approval. {decision.reasons.join(" ")} The commercial
-                conditions below should be closed before contract signature.
+                Proceed to conditional approval. {narrative?.summary || decision.reasons.join(" ")}{" "}
+                The commercial conditions below should be closed before contract signature.
               </p>
             </div>
             <div className="memo-confidence">
@@ -152,7 +166,12 @@ export function ExecutiveMemoPanel({
                     const metric = metrics.find((item) => item.offerId === offer.id)!;
                     return (
                       <tr key={offer.id}>
-                        <td className="font-semibold text-slate-900">{offer.vendor}</td>
+                        <td className="font-semibold text-slate-900">
+                          {offer.vendor}
+                          <small className="mt-1 block font-normal text-slate-400">
+                            {offer.documentName}
+                          </small>
+                        </td>
                         <td>{formatCurrency(metric.totalInitialInvestment, brief.currency)}</td>
                         <td>{offer.warrantyMonths.value} months</td>
                         <td>{offer.deliveryWeeks.value} weeks</td>
@@ -208,7 +227,10 @@ export function ExecutiveMemoPanel({
           </div>
 
           <MemoSection number="06" title="Conditions before approval">
-            <MemoList items={decision.conditions} numbered />
+            <MemoList
+              items={narrative?.conditions.length ? narrative.conditions : decision.conditions}
+              numbered
+            />
           </MemoSection>
 
           <MemoSection number="07" title="Next steps">
@@ -217,11 +239,11 @@ export function ExecutiveMemoPanel({
 
           <footer className="memo-footer">
             <p>
-              Decision support only. This Phase 1 memo uses original synthetic supplier data and
-              deterministic scenario logic; no live document extraction or LLM recommendation is
-              active.
+              {source === "real"
+                ? "Decision support only. Supplier facts came from user-confirmed temporary PDF extraction; financial metrics and ranking are deterministic TypeScript calculations. No documents or results are persisted by CapEx Lens."
+                : "Decision support only. This Phase 1 memo uses original synthetic supplier data and deterministic scenario logic; no live document extraction or LLM recommendation is active."}
             </p>
-            <span>{demoProjectMeta.reference}</span>
+            <span>{source === "real" ? "CAPEX-LENS-SESSION" : demoProjectMeta.reference}</span>
           </footer>
         </div>
       </article>

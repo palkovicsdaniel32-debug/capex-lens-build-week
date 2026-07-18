@@ -22,9 +22,11 @@ export function calculateFinancialMetrics(
   const annualFinancialBenefit = new Decimal(inputs.annualSavings)
     .plus(inputs.annualAdditionalRevenue)
     .times(offer.financialProfile.benefitRealization);
-  const residualValueImpact = new Decimal(inputs.residualValue).times(
-    offer.financialProfile.residualValueMultiplier,
-  );
+  const documentedResidual = offer.financialProfile.residualValue?.value;
+  const residualValueImpact =
+    documentedResidual === null || documentedResidual === undefined
+      ? new Decimal(inputs.residualValue).times(offer.financialProfile.residualValueMultiplier)
+      : new Decimal(documentedResidual);
   const horizon = new Decimal(inputs.analysisHorizon);
   const totalBenefits = annualFinancialBenefit.times(horizon);
   const totalRecurringCosts = annualRecurringCost.times(horizon);

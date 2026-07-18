@@ -76,7 +76,40 @@ export function buildDecisionAnalysis(
   const confidence = Math.round(clamp(66 + scoreGap * 1.4 - missingPenalty, 55, 94));
   const confidenceLabel = confidence >= 82 ? "High" : confidence >= 68 ? "Medium" : "Low";
 
+  const isPhaseOneDemo = offers.every((offer) => ["northstar", "atlas"].includes(offer.id));
   const isAtlas = winner.id === "atlas";
+
+  if (!isPhaseOneDemo) {
+    const leadingMissingItems = winner.missingInformation
+      .map((item) => item.value)
+      .filter((item): item is string => Boolean(item))
+      .slice(0, 3);
+    const conditions =
+      leadingMissingItems.length > 0
+        ? leadingMissingItems.map((item) => `Resolve before approval: ${item}.`)
+        : ["Validate the normalized commercial scope before contract signature."];
+
+    return {
+      recommendedOfferId: winner.id,
+      confidence,
+      confidenceLabel,
+      scores,
+      reasons: [
+        `${winner.vendor} leads the deterministic weighted score under the current assumptions.`,
+        "The ranking combines calculated financial value with offer completeness, risk quality, and delivery.",
+        "Unpriced missing items remain excluded and visible rather than being treated as supplier commitments.",
+      ],
+      conditions,
+      negotiationPriorities: leadingMissingItems.length
+        ? leadingMissingItems
+        : ["Final commercial scope", "Performance acceptance", "Service commitments"],
+      nextActions: [
+        `Issue a clarification schedule to ${winner.vendor}.`,
+        "Validate user assumptions with Finance and Operations.",
+        "Return the evidence-backed, conditioned recommendation to the investment committee.",
+      ],
+    };
+  }
 
   return {
     recommendedOfferId: winner.id,

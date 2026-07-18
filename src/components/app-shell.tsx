@@ -111,9 +111,9 @@ export function AppShell({
             })}
           </nav>
           <div className="mt-auto rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold text-slate-800">Phase 1 foundation</p>
+            <p className="text-xs font-semibold text-slate-800">Phase 1 sample</p>
             <p className="mt-1.5 text-xs leading-5 text-slate-500">
-              Deterministic demo logic. AI extraction arrives in Phase 2.
+              Deterministic fallback. Live PDF analysis uses the separate protected path.
             </p>
           </div>
         </aside>

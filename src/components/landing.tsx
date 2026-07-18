@@ -3,13 +3,15 @@ import { ClassificationBadge } from "./ui";
 
 export function Landing({
   onStart,
+  onStartReal,
   onLoadSample,
 }: {
   onStart: () => void;
+  onStartReal: () => void;
   onLoadSample: () => void;
 }) {
   return (
-    <div className="landing min-h-screen bg-[#f4f5f1] text-slate-950">
+    <div className="landing min-h-screen overflow-x-hidden bg-[#f4f5f1] text-slate-950">
       <header className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
         <Brand />
         <div className="flex items-center gap-3">
@@ -37,8 +39,8 @@ export function Landing({
               into one decision-ready view.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <button className="button button-primary" onClick={onStart} type="button">
-                Analyze an investment
+              <button className="button button-primary" onClick={onStartReal} type="button">
+                Analyze two PDF offers
                 <Icon name="arrow-right" />
               </button>
               <button className="button button-secondary" onClick={onLoadSample} type="button">
@@ -48,8 +50,15 @@ export function Landing({
             </div>
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500">
               <Icon name="info" size={15} />
-              Phase 1 uses synthetic demo data only. No documents leave your browser.
+              Protected Phase 2 path · synthetic or non-confidential PDFs only · no persistence.
             </p>
+            <button
+              className="mt-4 text-xs font-semibold text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-slate-800"
+              onClick={onStart}
+              type="button"
+            >
+              Or open an empty Phase 1 workspace
+            </button>
           </div>
 
           <DecisionPreview />

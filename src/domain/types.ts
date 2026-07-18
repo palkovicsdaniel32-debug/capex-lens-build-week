@@ -10,13 +10,14 @@ export const investmentCategories = [
 
 export type InvestmentCategory = (typeof investmentCategories)[number];
 
-export type ValueClass = "documented" | "calculated" | "assumption" | "missing" | "recommendation";
+export type ValueClass =
+  "documented" | "calculated" | "assumption" | "correction" | "missing" | "recommendation";
 
 export type Confidence = "High" | "Medium" | "Low";
 
 export interface EvidenceRef {
   document: string;
-  page: number;
+  page: number | null;
   excerpt: string;
 }
 
@@ -35,13 +36,14 @@ export interface CostLine extends SourcedValue<number> {
 export interface OfferFinancialProfile {
   initialCosts: CostLine[];
   annualServiceCost: CostLine;
+  residualValue?: SourcedValue<number>;
   benefitRealization: number;
   operatingCostMultiplier: number;
   residualValueMultiplier: number;
 }
 
 export interface SupplierOffer {
-  id: "northstar" | "atlas";
+  id: string;
   vendor: string;
   shortName: string;
   mark: string;

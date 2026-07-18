@@ -8,6 +8,7 @@ const classLabels: Record<ValueClass, string> = {
   documented: "Documented fact",
   calculated: "Calculated value",
   assumption: "User assumption",
+  correction: "User correction",
   missing: "Missing information",
   recommendation: "AI recommendation",
 };

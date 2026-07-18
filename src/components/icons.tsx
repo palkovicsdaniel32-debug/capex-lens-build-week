@@ -1,6 +1,7 @@
 import type { SVGProps } from "react";
 
 export type IconName =
+  | "arrow-left"
   | "arrow-right"
   | "check"
   | "chevron-right"
@@ -9,6 +10,7 @@ export type IconName =
   | "download"
   | "evidence"
   | "info"
+  | "lock"
   | "menu"
   | "plus"
   | "printer"
@@ -27,6 +29,7 @@ interface IconProps extends SVGProps<SVGSVGElement> {
 
 export function Icon({ name, size = 18, ...props }: IconProps) {
   const paths: Record<IconName, React.ReactNode> = {
+    "arrow-left": <path d="M19 12H5m5 5-5-5 5-5" />,
     "arrow-right": <path d="M5 12h14m-5-5 5 5-5 5" />,
     check: <path d="m5 12 4 4L19 6" />,
     "chevron-right": <path d="m9 18 6-6-6-6" />,
@@ -48,6 +51,12 @@ export function Icon({ name, size = 18, ...props }: IconProps) {
       <>
         <circle cx="12" cy="12" r="9" />
         <path d="M12 11v6M12 7h.01" />
+      </>
+    ),
+    lock: (
+      <>
+        <rect height="11" rx="2" width="16" x="4" y="10" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
       </>
     ),
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,

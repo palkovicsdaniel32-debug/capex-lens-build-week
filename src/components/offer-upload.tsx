@@ -41,14 +41,14 @@ export function OfferUploadPanel({
             Simulated extraction
           </span>
         }
-        description="Add supplier offers to the decision set. Phase 1 simulates processing with original synthetic documents; real PDF extraction is not active."
+        description="Add supplier offers to the Phase 1 decision set. This fallback workspace uses original synthetic fixtures; live PDF extraction is available only through the separate protected path."
         eyebrow="Step 2 · Assemble the evidence"
         title="Supplier offers"
       />
 
       <Alert tone="info" title="Demo data boundary">
-        These supplier documents are fictional. Selecting a real PDF will show a validation message
-        and will not upload or process the file.
+        These supplier documents are fictional. Selecting a PDF here shows a validation message and
+        never uploads it; return home for the protected Phase 2 path.
       </Alert>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_330px]">
@@ -124,7 +124,7 @@ export function OfferUploadPanel({
             <strong>Choose a supplier PDF</strong>
             <span>PDF only · up to 10 MB</span>
             <span className="mt-1 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold tracking-wide text-amber-800 uppercase">
-              Phase 2 integration
+              Separate protected path
             </span>
           </label>
           <input

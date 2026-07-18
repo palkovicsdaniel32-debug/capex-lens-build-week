@@ -240,6 +240,12 @@ textarea:focus-visible,
   color: #a16207;
 }
 
+.classification-correction {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
 .classification-missing {
   border-color: #fed7aa;
   background: #fff7ed;
@@ -250,6 +256,25 @@ textarea:focus-visible,
   border-color: #ddd6fe;
   background: #f5f3ff;
   color: #6d28d9;
+}
+
+.input {
+  border: 1px solid #d7dedb;
+  border-radius: 0.7rem;
+  background: white;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.35rem;
+  color: #0f172a;
+  outline: 0;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
 }
 
 .alert {

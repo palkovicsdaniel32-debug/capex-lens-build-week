@@ -16,6 +16,33 @@ const scenarioLabels: Record<
   upside: { label: "Upside", description: "Higher realization and residual value" },
 };
 
+const realScenarios: Record<Exclude<ScenarioKey, "custom">, ScenarioInputs> = {
+  conservative: {
+    discountRate: 10,
+    annualSavings: 0,
+    annualAdditionalRevenue: 0,
+    annualOperatingCost: 0,
+    residualValue: 0,
+    analysisHorizon: 5,
+  },
+  base: {
+    discountRate: 8,
+    annualSavings: 0,
+    annualAdditionalRevenue: 0,
+    annualOperatingCost: 0,
+    residualValue: 0,
+    analysisHorizon: 5,
+  },
+  upside: {
+    discountRate: 6,
+    annualSavings: 0,
+    annualAdditionalRevenue: 0,
+    annualOperatingCost: 0,
+    residualValue: 0,
+    analysisHorizon: 5,
+  },
+};
+
 export function ScenarioEnginePanel({
   offers,
   metrics,
@@ -26,6 +53,8 @@ export function ScenarioEnginePanel({
   onScenarioChange,
   onContinue,
   onBack,
+  source = "demo",
+  isContinuing = false,
 }: {
   offers: SupplierOffer[];
   metrics: FinancialMetrics[];
@@ -36,6 +65,8 @@ export function ScenarioEnginePanel({
   onScenarioChange: (key: Exclude<ScenarioKey, "custom">, inputs: ScenarioInputs) => void;
   onContinue: () => void;
   onBack: () => void;
+  source?: "demo" | "real";
+  isContinuing?: boolean;
 }) {
   if (offers.length < 2) {
     return (
@@ -74,7 +105,9 @@ export function ScenarioEnginePanel({
             aria-selected={scenarioKey === key}
             className={scenarioKey === key ? "scenario-tab-active" : ""}
             key={key}
-            onClick={() => onScenarioChange(key, demoScenarios[key])}
+            onClick={() =>
+              onScenarioChange(key, source === "real" ? realScenarios[key] : demoScenarios[key])
+            }
             role="tab"
             type="button"
           >
@@ -146,13 +179,14 @@ export function ScenarioEnginePanel({
             />
           </div>
           <p className="mt-5 border-t border-slate-100 pt-4 text-[11px] leading-5 text-slate-400">
-            Supplier-specific performance factors are documented in the demo model and applied to
-            these common assumptions.
+            {source === "real"
+              ? "Start from zero and enter only assumptions approved by the project owner. Documented supplier residual values override the common residual assumption."
+              : "Supplier-specific performance factors are documented in the demo model and applied to these common assumptions."}
           </p>
         </aside>
 
         <div className="space-y-5">
-          {offers.map((offer) => {
+          {offers.map((offer, offerIndex) => {
             const offerMetrics = metrics.find((metric) => metric.offerId === offer.id)!;
             const tcoWidth = (offerMetrics.fiveYearTco / maxTco) * 100;
             return (
@@ -223,7 +257,7 @@ export function ScenarioEnginePanel({
                   </div>
                   <div className="h-2.5 overflow-hidden rounded-full bg-slate-200/70">
                     <div
-                      className={`h-full rounded-full ${offer.id === "atlas" ? "bg-teal-600" : "bg-amber-500"}`}
+                      className={`h-full rounded-full ${offerIndex === 1 ? "bg-teal-600" : "bg-amber-500"}`}
                       style={{ width: `${tcoWidth}%` }}
                     />
                   </div>
@@ -279,8 +313,13 @@ export function ScenarioEnginePanel({
       </div>
 
       <div className="mt-7 flex justify-end border-t border-slate-200 pt-6">
-        <button className="button button-primary" onClick={onContinue} type="button">
-          Open decision board
+        <button
+          className="button button-primary"
+          disabled={isContinuing}
+          onClick={onContinue}
+          type="button"
+        >
+          {isContinuing ? "Preparing evidence-backed explanation…" : "Open decision board"}
           <Icon name="arrow-right" />
         </button>
       </div>

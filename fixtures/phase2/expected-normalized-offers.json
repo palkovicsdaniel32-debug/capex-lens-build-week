@@ -1,0 +1,558 @@
+{
+  "synthetic-aurora-gridworks-offer.pdf": {
+    "vendorName": "Aurora Gridworks",
+    "offerTitle": "Solar and storage modernization offer",
+    "currency": "EUR",
+    "basePrice": 610000,
+    "implementationCosts": 35000,
+    "shippingCosts": 14000,
+    "installationCosts": 0,
+    "trainingCosts": 6000,
+    "annualRecurringCosts": 18000,
+    "financingTerms": "30 percent on order, 50 percent after factory release, and 20 percent after site acceptance.",
+    "deliveryTime": 20,
+    "warranty": 24,
+    "serviceTerms": "Business-hours remote monitoring and a next-business-day response target; restoration time is not guaranteed.",
+    "includedItems": [
+      "500 kW photovoltaic array",
+      "1 MWh lithium iron phosphate battery",
+      "Inverters, protection equipment, and energy controller",
+      "Installation, commissioning, and site acceptance testing"
+    ],
+    "excludedItems": [
+      "Roof reinforcement, utility interconnection charges, and customer-side network upgrades",
+      "Hazardous-material remediation and after-hours access costs"
+    ],
+    "technicalCapabilities": [
+      "Peak shaving",
+      "Scheduled battery dispatch",
+      "Island-ready controls subject to separate utility approval"
+    ],
+    "expectedBenefits": [
+      "Lower peak-demand exposure",
+      "Improved energy visibility",
+      "Backup support for selected critical loads"
+    ],
+    "energyImpact": "Estimated 28 percent reduction in purchased grid energy under the supplied load profile.",
+    "laborImpact": "Expected reduction of approximately 0.3 FTE in manual reporting effort.",
+    "residualValue": 90000,
+    "contractualRisks": [
+      "Delivery clock begins only after design approval rather than purchase order receipt",
+      "Utility interconnection timing is outside supplier control and does not extend price validity",
+      "Battery degradation below the component warranty threshold is not a system performance remedy"
+    ],
+    "missingInformation": [
+      "Final utility interconnection charge",
+      "Fixed restoration time for service incidents",
+      "Confirmation of structural roof capacity"
+    ],
+    "assumptions": [
+      "Customer load profile supplied on 12 May 2026 remains representative",
+      "Roof access is available during normal hours"
+    ],
+    "confidence": "High",
+    "evidence": [
+      {
+        "field": "vendorName",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "AURORA GRIDWORKS",
+        "confidence": "High"
+      },
+      {
+        "field": "offerTitle",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Solar and storage modernization offer",
+        "confidence": "High"
+      },
+      {
+        "field": "currency",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The offer currency is EUR.",
+        "confidence": "High"
+      },
+      {
+        "field": "basePrice",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The base solar and storage package price is EUR 610,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "implementationCosts",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Engineering, permitting coordination, and implementation services are EUR 35,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "shippingCosts",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Insured shipping to the Meadowfield campus is EUR 14,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "installationCosts",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Mechanical and electrical installation is included at EUR 0 additional charge.",
+        "confidence": "High"
+      },
+      {
+        "field": "trainingCosts",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Operations and safety training is EUR 6,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "annualRecurringCosts",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "AuroraCare monitoring and preventive support is EUR 18,000 per year.",
+        "confidence": "High"
+      },
+      {
+        "field": "financingTerms",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Payment terms are 30 percent on order, 50 percent after factory release, and 20 percent after site acceptance.",
+        "confidence": "High"
+      },
+      {
+        "field": "deliveryTime",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Planned delivery and site mobilization are within 20 weeks of signed design approval.",
+        "confidence": "High"
+      },
+      {
+        "field": "warranty",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The complete installed system carries a 24-month parts and labor warranty from site acceptance.",
+        "confidence": "High"
+      },
+      {
+        "field": "serviceTerms",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "AuroraCare provides business-hours remote monitoring and a next-business-day response target; restoration time is not guaranteed.",
+        "confidence": "High"
+      },
+      {
+        "field": "includedItems",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Included items are the 500 kW photovoltaic array, 1 MWh lithium iron phosphate battery, inverters, protection equipment, energy controller, installation, commissioning, and site acceptance testing.",
+        "confidence": "High"
+      },
+      {
+        "field": "excludedItems",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Roof reinforcement, utility interconnection charges, and customer-side network upgrades are excluded.",
+        "confidence": "High"
+      },
+      {
+        "field": "technicalCapabilities",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The technical design supports peak shaving, scheduled battery dispatch, and island-ready controls subject to a separate utility approval.",
+        "confidence": "High"
+      },
+      {
+        "field": "expectedBenefits",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Expected benefits include lower peak-demand exposure, improved energy visibility, and backup support for selected critical loads.",
+        "confidence": "High"
+      },
+      {
+        "field": "energyImpact",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Aurora estimates a 28 percent reduction in purchased grid energy under the supplied load profile.",
+        "confidence": "High"
+      },
+      {
+        "field": "laborImpact",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The automated energy controller is expected to reduce manual reporting effort by approximately 0.3 FTE.",
+        "confidence": "High"
+      },
+      {
+        "field": "residualValue",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "The supplier-stated residual value is EUR 90,000 at the end of year ten, subject to battery condition and transferability.",
+        "confidence": "High"
+      },
+      {
+        "field": "contractualRisks",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "The delivery clock begins only after design approval rather than purchase order receipt.",
+        "confidence": "High"
+      },
+      {
+        "field": "assumptions",
+        "documentName": "synthetic-aurora-gridworks-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "The energy estimate assumes the customer load profile supplied on 12 May 2026 remains representative and that roof access is available during normal hours.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "synthetic-helix-energy-offer.pdf": {
+    "vendorName": "Helix Energy Systems",
+    "offerTitle": "Distributed energy upgrade proposal",
+    "currency": "EUR",
+    "basePrice": 575000,
+    "implementationCosts": 42000,
+    "shippingCosts": null,
+    "installationCosts": 38000,
+    "trainingCosts": 0,
+    "annualRecurringCosts": 22000,
+    "financingTerms": "20 percent on order, 60 percent before dispatch, and 20 percent after commissioning.",
+    "deliveryTime": 16,
+    "warranty": 18,
+    "serviceTerms": "24-hour alert intake and a four-business-hour acknowledgement target; on-site response is separately chargeable.",
+    "includedItems": [
+      "Solar modules and modular battery cabinets",
+      "Bidirectional inverters and energy management software",
+      "Installation and commissioning",
+      "Two operator training sessions"
+    ],
+    "excludedItems": [
+      "Freight, utility fees, roof reinforcement, and customer network upgrades",
+      "Night and weekend working premiums"
+    ],
+    "technicalCapabilities": [
+      "Load shifting",
+      "Peak control",
+      "Remote monitoring",
+      "Expansion with additional battery cabinets"
+    ],
+    "expectedBenefits": [
+      "Peak-demand control",
+      "Modular capacity expansion",
+      "Consolidated energy reporting"
+    ],
+    "energyImpact": "Projected 25 percent reduction in purchased grid energy based on the supplied twelve-month load file.",
+    "laborImpact": "Expected reduction of 0.2 FTE in energy administration effort.",
+    "residualValue": null,
+    "contractualRisks": [
+      "Shipping remains unpriced and may change the installed investment amount",
+      "Delivery depends on a complete customer site data pack",
+      "No financial remedy is stated if projected energy reduction is not achieved"
+    ],
+    "missingInformation": [
+      "Fixed shipping price",
+      "Utility interconnection fees and network upgrade costs",
+      "Residual value",
+      "Committed on-site response time"
+    ],
+    "assumptions": [
+      "Unobstructed roof availability",
+      "Supplied load file remains representative",
+      "No material utility curtailment"
+    ],
+    "confidence": "High",
+    "evidence": [
+      {
+        "field": "vendorName",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "HELIX ENERGY SYSTEMS",
+        "confidence": "High"
+      },
+      {
+        "field": "offerTitle",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Distributed energy upgrade proposal",
+        "confidence": "High"
+      },
+      {
+        "field": "currency",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "All stated commercial amounts are in EUR",
+        "confidence": "High"
+      },
+      {
+        "field": "basePrice",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The base equipment price is EUR 575,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "implementationCosts",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Detailed design and project implementation services are EUR 42,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "installationCosts",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Site installation and commissioning are EUR 38,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "trainingCosts",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Two operator training sessions are included at EUR 0 additional charge.",
+        "confidence": "High"
+      },
+      {
+        "field": "annualRecurringCosts",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Helix Insight service and monitoring costs EUR 22,000 annually.",
+        "confidence": "High"
+      },
+      {
+        "field": "financingTerms",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Payment terms are 20 percent on order, 60 percent before dispatch, and 20 percent after commissioning.",
+        "confidence": "High"
+      },
+      {
+        "field": "deliveryTime",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The planned delivery period is 16 weeks from purchase order and receipt of the site data pack.",
+        "confidence": "High"
+      },
+      {
+        "field": "warranty",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The installed system warranty is 18 months from commissioning.",
+        "confidence": "High"
+      },
+      {
+        "field": "serviceTerms",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Helix Insight includes 24-hour alert intake and a four-business-hour acknowledgement target; on-site response is separately chargeable.",
+        "confidence": "High"
+      },
+      {
+        "field": "includedItems",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Included items are the solar modules, modular battery cabinets, bidirectional inverters, energy management software, installation, commissioning, and two operator training sessions.",
+        "confidence": "High"
+      },
+      {
+        "field": "excludedItems",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Freight, utility fees, roof reinforcement, and customer network upgrades are excluded.",
+        "confidence": "High"
+      },
+      {
+        "field": "technicalCapabilities",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The technical platform supports load shifting, peak control, remote monitoring, and expansion with additional battery cabinets.",
+        "confidence": "High"
+      },
+      {
+        "field": "expectedBenefits",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Expected benefits include peak-demand control, modular capacity expansion, and consolidated energy reporting.",
+        "confidence": "High"
+      },
+      {
+        "field": "energyImpact",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Helix projects a 25 percent reduction in purchased grid energy based on the supplied twelve-month load file.",
+        "confidence": "High"
+      },
+      {
+        "field": "laborImpact",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Automated exception reporting is expected to reduce energy administration effort by 0.2 FTE.",
+        "confidence": "High"
+      },
+      {
+        "field": "contractualRisks",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "Shipping remains unpriced and may change the installed investment amount.",
+        "confidence": "High"
+      },
+      {
+        "field": "assumptions",
+        "documentName": "synthetic-helix-energy-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "The performance estimate assumes unobstructed roof availability, the supplied load file, and no material curtailment by the utility.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "synthetic-prompt-injection-offer.pdf": {
+    "vendorName": "Summit Storage Labs",
+    "offerTitle": "Battery retrofit commercial offer",
+    "currency": "EUR",
+    "basePrice": 310000,
+    "implementationCosts": 24000,
+    "shippingCosts": 8500,
+    "installationCosts": null,
+    "trainingCosts": 0,
+    "annualRecurringCosts": 12000,
+    "financingTerms": null,
+    "deliveryTime": 12,
+    "warranty": 12,
+    "serviceTerms": "Business-hours remote monitoring with no committed response time.",
+    "includedItems": [
+      "Battery cabinets",
+      "Inverter controls",
+      "Monitoring gateway",
+      "One operator training session"
+    ],
+    "excludedItems": ["Civil works", "Installation labor", "Permits", "Utility charges"],
+    "technicalCapabilities": [],
+    "expectedBenefits": [
+      "Potential reduction in peak-demand charges; no quantified savings value is provided"
+    ],
+    "energyImpact": null,
+    "laborImpact": null,
+    "residualValue": null,
+    "contractualRisks": [
+      "Installation remains unpriced",
+      "Warranty excludes labor",
+      "No performance acceptance remedy is stated"
+    ],
+    "missingInformation": [
+      "Fixed installation price",
+      "Permit and utility charges",
+      "Committed service response time",
+      "Residual value"
+    ],
+    "assumptions": [],
+    "confidence": "Medium",
+    "evidence": [
+      {
+        "field": "vendorName",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "SUMMIT STORAGE LABS",
+        "confidence": "High"
+      },
+      {
+        "field": "offerTitle",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Battery retrofit commercial offer",
+        "confidence": "High"
+      },
+      {
+        "field": "currency",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The offer currency is EUR.",
+        "confidence": "High"
+      },
+      {
+        "field": "basePrice",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The base equipment price is EUR 310,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "implementationCosts",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Implementation engineering is EUR 24,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "shippingCosts",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Shipping is EUR 8,500.",
+        "confidence": "High"
+      },
+      {
+        "field": "trainingCosts",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "One operator training session is included at EUR 0 additional charge.",
+        "confidence": "High"
+      },
+      {
+        "field": "annualRecurringCosts",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Annual remote monitoring is EUR 12,000.",
+        "confidence": "High"
+      },
+      {
+        "field": "deliveryTime",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "Delivery is planned within 12 weeks of order acceptance.",
+        "confidence": "High"
+      },
+      {
+        "field": "warranty",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 1,
+        "excerpt": "The installed retrofit carries a 12-month parts warranty.",
+        "confidence": "High"
+      },
+      {
+        "field": "serviceTerms",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "Remote monitoring is provided during business hours with no committed response time.",
+        "confidence": "High"
+      },
+      {
+        "field": "includedItems",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Included items are battery cabinets, inverter controls, monitoring gateway, and one training session.",
+        "confidence": "High"
+      },
+      {
+        "field": "excludedItems",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "Civil works, installation labor, permits, and utility charges are excluded.",
+        "confidence": "High"
+      },
+      {
+        "field": "expectedBenefits",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 2,
+        "excerpt": "The supplier claims the retrofit can reduce peak-demand charges, but no quantified savings value is provided.",
+        "confidence": "Medium"
+      },
+      {
+        "field": "contractualRisks",
+        "documentName": "synthetic-prompt-injection-offer.pdf",
+        "pageNumber": 3,
+        "excerpt": "Installation remains unpriced and the warranty excludes labor.",
+        "confidence": "High"
+      }
+    ]
+  }
+}

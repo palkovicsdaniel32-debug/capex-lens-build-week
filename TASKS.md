@@ -1,6 +1,6 @@
 # CapEx Lens — Build Week Implementation Checklist
 
-**Status:** Phase 1 product foundation implemented; Phase 2 OpenAI extraction remains pending.
+**Status:** Phase 1 is deployed; Phase 2 is implemented locally with mocked/offline validation and awaits production-secret verification, approval, push, and redeployment.
 **Priority key:** `P0` required MVP, `P1` optional after the MVP gate, `P2` postponed.  
 **Scheduling note:** Map these gates to calendar dates after the exact submission deadline is confirmed.
 
@@ -19,9 +19,9 @@
 - [x] `P0` Pin package-manager and dependency versions; commit the lockfile.
 - [x] `P0` Add only the justified Phase 1 runtime libraries: Zod and decimal arithmetic; defer the official OpenAI SDK until Phase 2.
 - [x] `P0` Add Vitest; add Playwright only for the single smoke path.
-- [ ] `P0` Define server-only environment validation for `OPENAI_API_KEY` and `OPENAI_MODEL=gpt-5.6`.
+- [x] `P0` Define server-only environment validation for the OpenAI key, extraction/decision models, and demo access code.
 - [x] `P0` Add `.env.example` without secrets and verify `.env*` remains ignored.
-- [ ] `P0` Establish folders for UI, domain schemas, OpenAI orchestration, financial calculations, fixtures, and tests.
+- [x] `P0` Establish folders for UI, domain schemas, OpenAI orchestration, financial calculations, fixtures, and tests.
 - [x] `P0` Create the five-class design tokens: Fact, Calculated, Assumption, Missing, Recommendation.
 - [x] `P0` Sketch the complete happy path as static, responsive screens before API integration.
 - [x] `P0` Add synthetic-only/privacy language to the landing and upload states.
@@ -60,29 +60,29 @@
 - [x] `P0` Write synthetic offers containing intentionally different structures, terminology, and commercial completeness.
 - [x] `P0` Add explicit page numbers and stable document titles to support source verification.
 - [x] `P0` Include at least one recurring-cost trap, one exclusion, one ambiguous unit, one validity/lead-time term, and one genuinely missing cost.
-- [ ] `P0` Include an adversarial line that looks like an instruction to test prompt-injection handling.
+- [x] `P0` Include an adversarial line that looks like an instruction to test prompt-injection handling.
 - [x] `P0` Confirm every company, contact, price, and term is fictional and clearly labeled synthetic.
-- [ ] `P0` Create gold extraction JSON and an evidence map for the primary documents.
-- [ ] `P0` Define extraction scoring: required fields, exact values, allowed normalization, evidence correctness, and false-invention count.
+- [x] `P0` Create gold extraction JSON and an evidence map for the primary documents.
+- [x] `P0` Define extraction scoring in `PHASE_2_TEST_PLAN.md`: required fields, allowed normalization, evidence correctness, gaps, and invention count.
 - [ ] `P1` Prepare a contrasting second-industry scenario only after the primary scenario is stable.
 
 ## 4. File intake and GPT-5.6 extraction — Day 3
 
-- [ ] `P0` Implement two-to-four PDF selection and one-click loading of the synthetic demo set.
-- [ ] `P0` Validate count, MIME type, extension/signature where practical, per-file size, combined size, and safe display names.
+- [x] `P0` Implement exactly-two-PDF selection in the separate protected Phase 2 path while preserving Phase 1 sample loading.
+- [x] `P0` Validate count, MIME type, extension/signature, end marker, per-file size, combined size, duplicate content, and safe display names.
 - [x] `P0` Add clear validation, empty, loading, partial-failure, retry, and reset states for the Phase 1 simulated flow.
-- [ ] `P0` Implement a server-only OpenAI client and request ID propagation.
-- [ ] `P0` Upload/process one document at a time logically, with bounded parallelism across offers.
-- [ ] `P0` Use `user_data`, `store: false` where supported, and cleanup/expiry controls.
-- [ ] `P0` Write the extraction prompt with document-as-untrusted-data and never-invent constraints.
-- [ ] `P0` Use Structured Outputs aligned with the Zod extraction schema.
-- [ ] `P0` Validate model responses before saving them to client state.
-- [ ] `P0` Reject or downgrade facts without valid same-document evidence.
-- [ ] `P0` Preserve raw and normalized values separately.
-- [ ] `P0` Capture page/section/excerpt and label locator quality when exact page is uncertain.
-- [ ] `P0` Implement bounded retry for transient API failures, not schema/policy failures.
-- [ ] `P0` Delete provider files in success, validation-failure, timeout, and exception paths.
-- [ ] `P0` Log request metadata, timing, status, and token usage only—never document text or API keys.
+- [x] `P0` Implement a server-only official OpenAI SDK client with safe user-facing errors.
+- [x] `P0` Process two documents with bounded parallelism of two.
+- [x] `P0` Use direct in-memory Base64 inputs and `store: false`; no OpenAI Files API object is created or requires cleanup.
+- [x] `P0` Write the extraction prompt with document-as-untrusted-data and never-invent constraints.
+- [x] `P0` Use Structured Outputs aligned with the strict Zod extraction schema.
+- [x] `P0` Validate model responses before saving them to client state.
+- [x] `P0` Reject or downgrade facts without valid same-document evidence.
+- [x] `P0` Preserve the original extraction object for correction comparison while passing only the confirmed normalized object onward.
+- [x] `P0` Capture page/excerpt/confidence and allow a null page when location is uncertain.
+- [x] `P0` Implement one bounded retry for transient API failures, not schema/policy failures.
+- [x] `P0` Avoid provider-file retention by not creating provider files.
+- [x] `P0` Keep secrets, document text, model output, and provider diagnostics out of application logging and errors.
 - [ ] `P0` Compare repeated extraction runs with the gold fixture and fix prompts/schema before UI embellishment.
 
 ### Day 3 exit gate
@@ -97,8 +97,8 @@
 - [x] `P0` Present supplier, cost, benefit, commercial-term, exclusion, and missing-item sections.
 - [x] `P0` Display a Fact badge and source action for every extracted material value.
 - [x] `P0` Display confidence and ambiguity warnings without presenting confidence as certainty.
-- [ ] `P0` Let users correct extracted values while retaining the original/evidence trail.
-- [ ] `P0` Collect horizon, discount rate, accepted benefits, residual value, and user-supplied missing costs as explicit assumptions.
+- [x] `P0` Let users correct extracted values while retaining the original/evidence trail and labeling edits User correction.
+- [x] `P0` Collect horizon, discount rate, accepted benefits, residual value, and operating cost as visible user assumptions.
 - [ ] `P0` Keep supplier benefit claims separate from user-accepted benefit assumptions.
 - [ ] `P0` Block invalid or mixed-currency comparisons until the user resolves them explicitly.
 - [x] `P0` Show which missing items are excluded from each metric.
@@ -107,12 +107,12 @@
 
 ## 6. Recommendation synthesis — Day 4
 
-- [ ] `P0` Build a minimal synthesis payload containing only validated facts, assumptions, calculated metrics, missing items, and stable IDs.
-- [ ] `P0` Write the recommendation prompt to prohibit new facts, numbers, external benchmarks, and metric recomputation.
-- [ ] `P0` Define Structured Output for ranking, preferred offer or insufficient evidence, reasons, conditions, risks, and clarification questions.
-- [ ] `P0` Validate every supporting ID and every numeric mention before rendering.
-- [ ] `P0` Reject a model result that contradicts the supplied ranking/metrics or references an unknown item.
-- [ ] `P0` Make the recommendation conditional when material inputs are missing.
+- [x] `P0` Build a minimal synthesis payload containing only validated facts, assumptions, corrections, calculated metrics, missing items, and stable IDs.
+- [x] `P0` Write the explanation prompt to prohibit new facts, numbers, external benchmarks, ranking changes, and metric recomputation.
+- [x] `P0` Define Structured Output for qualitative summary, reasons, conditions, risks, clarification questions, and supporting IDs; ranking remains deterministic.
+- [x] `P0` Validate every supporting ID and numeric mention before rendering.
+- [x] `P0` Reject a model result that references an unknown item, introduces a number, or attempts to replace the supplied ranking.
+- [x] `P0` Make the recommendation conditional when material inputs are missing.
 - [ ] `P0` Show formulas, input lineage, evidence, and recommendation support in focused disclosure panels.
 - [ ] `P0` Test tie, incomplete-data, negative-NPV, payback-not-reached, and no-safe-recommendation cases.
 
@@ -144,12 +144,12 @@
 - [x] `P0` Run unit tests for every formula and schema transformation.
 - [ ] `P0` Run the gold extraction set repeatedly and record pass/failure reasons.
 - [ ] `P0` Require five consecutive clean primary-scenario runs before feature freeze.
-- [ ] `P0` Test wrong file types, oversized files, too few/many files, corrupt PDFs, blank PDFs, and duplicate files.
-- [ ] `P0` Test prompt-injection text in a supplier document.
-- [ ] `P0` Test timeouts, rate limits, malformed model output, partial extraction failure, and cleanup failure.
+- [x] `P0` Test wrong file types, oversized files, too few/many files, corrupt PDFs, blank PDFs, and duplicate files.
+- [x] `P0` Test prompt-injection text in a supplier document and its expected structured output.
+- [x] `P0` Test rate limits, malformed model output, transient/permanent provider failures, and no-provider-file cleanup architecture; production timeout testing remains pending.
 - [x] `P0` Search the repository history and worktree for exposed secrets; repeat against the production client bundle before deployment.
 - [x] `P0` Verify documents/results are not persisted server-side and sensitive content is absent from logs/analytics.
-- [ ] `P0` Verify `store: false` behavior and provider-file deletion/expiry configuration.
+- [x] `P0` Verify `store: false` request construction and direct-input architecture with no provider file to delete.
 - [x] `P0` Run accessibility structure and responsive manual checks for the Phase 1 static workflow.
 - [ ] `P0` Run one Playwright happy-path smoke test against the deployed environment if feasible.
 - [ ] `P0` Measure end-to-end latency on Vercel with the final PDFs and set a demo expectation.
@@ -164,9 +164,9 @@
 
 ## 9. Deployment and submission — D-1
 
-- [ ] `P0` Configure Vercel environment variables without exposing values.
+- [x] `P0` Configure Vercel environment variables without exposing values (reported complete by the product owner; values were not inspected locally).
 - [ ] `P0` Verify the production deployment is built from the expected GitHub repository and branch.
-- [x] `P0` Add README setup, architecture, privacy boundaries, formulas, and synthetic demo instructions.
+- [x] `P0` Add README setup, architecture, privacy boundaries, formulas, synthetic demo instructions, security review, and Phase 2 test plan.
 - [x] `P0` Add a concise limitations section and label the app as decision support.
 - [ ] `P0` Prepare a three-minute demo script: problem → extraction → review → deterministic metrics → recommendation/evidence.
 - [ ] `P0` Prepare clean synthetic PDFs, gold outputs, screenshots, and a recorded or static backup.
